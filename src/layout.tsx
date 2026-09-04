@@ -356,7 +356,6 @@ export function TopBar({
       <div className="flex-1" />
       <div className="flex items-center gap-2">
         {actions}
-        <ThemeToggle />
         <button className="relative text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
           {icons.bell}
           <span className="absolute top-1 right-1 w-2 h-2 bg-indigo-600 dark:bg-indigo-400 rounded-full" />

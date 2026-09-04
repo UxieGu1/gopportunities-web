@@ -20,9 +20,7 @@ import {
   Toggle,
   ConfirmDialog,
 } from "../ui";
-import { AppShell } from "../layout";
-
-// ─── Icons ─────────────────────────────────────────────────────────────────────
+import { AppShell, ThemeToggle } from "../layout";
 
 const MapPin = () => (
   <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -890,10 +888,23 @@ export function SettingsPage() {
           </p>
         </div>
         <Card>
+          <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-1">Appearance</h3>
+          <p className="text-xs text-gray-400 dark:text-gray-500 mb-4">Choose how Gopportunities looks to you.</p>
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-medium text-gray-700 dark:text-gray-300">Theme</p>
+              <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+                Light, dark, or follow your system preference
+              </p>
+            </div>
+            <ThemeToggle />
+          </div>
+        </Card>
+        <Card>
           <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-4">Notifications</h3>
           <div className="space-y-4">
             <Toggle
-              checked={notifications.email}
+              checked={notifications.email} 
               onChange={(v) => setNotifications((n) => ({ ...n, email: v }))}
               label="Email notifications"
               description="Receive updates on your applications via email"

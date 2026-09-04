@@ -3,7 +3,6 @@ import { useApp } from "../context";
 import { DEMO_CANDIDATE, DEMO_COMPANY } from "../data";
 import { Button, Input, PasswordInput } from "../ui";
 import { GopportunitiesLogo, GopportunitiesAuthLogo } from "../logo";
-import { ThemeToggle } from "../layout";
 
 // ─── AuthShell ─────────────────────────────────────────────────────────────────
 
@@ -67,12 +66,7 @@ function AuthShell({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Right panel — form */}
-      <div className="flex-1 flex items-center justify-center p-6 sm:p-10 relative">
-        {/* Theme toggle top-right */}
-        <div className="absolute top-4 right-4">
-          <ThemeToggle />
-        </div>
-
+      <div className="flex-1 flex items-center justify-center p-6 sm:p-10">
         <div className="w-full max-w-[400px]">
           <div className="lg:hidden mb-8">
             <GopportunitiesLogo />
