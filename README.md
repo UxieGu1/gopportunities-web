@@ -24,8 +24,11 @@ O servidor de desenvolvimento fica disponível em `http://localhost:5173`.
 pnpm build      # gera o build de producao
 pnpm typecheck  # valida os tipos sem emitir arquivos
 pnpm check      # executa typecheck e build
+pnpm lint       # executa o Oxlint
+pnpm lint:fix   # corrige problemas suportados pelo Oxlint
 pnpm preview    # serve o build localmente
-pnpm format     # formata os arquivos do projeto
+pnpm format     # formata os arquivos com Prettier
+pnpm format:check # verifica a formatacao sem alterar arquivos
 ```
 
 ## Estrutura

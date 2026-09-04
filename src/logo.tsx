@@ -31,22 +31,10 @@ export function GopportunitiesIcon({ size = 36, className = "" }: IconProps) {
       {/* G arc – C-shape with opening facing right
           Center ≈ (16, 20), radius 11
           Arc from top-right opening (~22, 11) counterclockwise to bottom-right (~22, 29) */}
-      <path
-        d="M 22 11 A 11 11 0 1 0 22 29"
-        stroke="white"
-        strokeWidth="3"
-        strokeLinecap="round"
-        fill="none"
-      />
+      <path d="M 22 11 A 11 11 0 1 0 22 29" stroke="white" strokeWidth="3" strokeLinecap="round" fill="none" />
 
       {/* Horizontal bar extending rightward (becomes the arrow shaft) */}
-      <path
-        d="M 15 20 L 32 20"
-        stroke="white"
-        strokeWidth="3"
-        strokeLinecap="round"
-        fill="none"
-      />
+      <path d="M 15 20 L 32 20" stroke="white" strokeWidth="3" strokeLinecap="round" fill="none" />
 
       {/* Arrow chevron at the right end of the bar */}
       <path
@@ -90,9 +78,7 @@ export function GopportunitiesAuthLogo() {
   return (
     <div className="flex items-center gap-2.5">
       <GopportunitiesIcon size={36} />
-      <span className="font-bold text-white text-xl tracking-tight leading-none select-none">
-        gopportunities
-      </span>
+      <span className="font-bold text-white text-xl tracking-tight leading-none select-none">gopportunities</span>
     </div>
   );
 }

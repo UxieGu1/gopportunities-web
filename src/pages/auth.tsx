@@ -21,9 +21,7 @@ function AuthShell({ children }: { children: React.ReactNode }) {
             <GopportunitiesAuthLogo />
             <p className="mt-2 text-indigo-200 text-sm">Find opportunities. Connect with talent.</p>
           </div>
-          <h2 className="text-3xl font-bold text-white leading-tight mb-4">
-            The smarter way to hire and get hired.
-          </h2>
+          <h2 className="text-3xl font-bold text-white leading-tight mb-4">The smarter way to hire and get hired.</h2>
           <p className="text-indigo-200 text-base leading-relaxed mb-12">
             Connect top talent with great companies. A modern platform built for the way people work today.
           </p>
@@ -35,7 +33,13 @@ function AuthShell({ children }: { children: React.ReactNode }) {
             ].map((item) => (
               <div key={item} className="flex items-center gap-3">
                 <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
-                  <svg className="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <svg
+                    className="w-3 h-3 text-white"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                  >
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 </div>
@@ -53,7 +57,8 @@ function AuthShell({ children }: { children: React.ReactNode }) {
             />
             <div>
               <p className="text-white text-xs leading-relaxed italic">
-                "Found my dream job in under a week. The application tracking made the whole process so much less stressful."
+                "Found my dream job in under a week. The application tracking made the whole process so much less
+                stressful."
               </p>
               <p className="text-indigo-300 text-xs mt-1.5 font-medium">— Camille T., Software Engineer</p>
             </div>
@@ -124,11 +129,17 @@ export function LoginPage() {
         <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-1.5">Sign in to your account</h1>
         <p className="text-sm text-gray-500 dark:text-gray-400">
           Demo:{" "}
-          <button onClick={() => setEmail(DEMO_CANDIDATE.email)} className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline">
+          <button
+            onClick={() => setEmail(DEMO_CANDIDATE.email)}
+            className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline"
+          >
             {DEMO_CANDIDATE.email}
           </button>{" "}
           or{" "}
-          <button onClick={() => setEmail(DEMO_COMPANY.email)} className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline">
+          <button
+            onClick={() => setEmail(DEMO_COMPANY.email)}
+            className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline"
+          >
             {DEMO_COMPANY.email}
           </button>{" "}
           (any password)
@@ -169,7 +180,10 @@ export function LoginPage() {
       </form>
       <p className="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
         Don't have an account?{" "}
-        <button onClick={() => navigate("register")} className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline">
+        <button
+          onClick={() => navigate("register")}
+          className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline"
+        >
           Create one
         </button>
       </p>
@@ -244,19 +258,37 @@ export function RegisterPage() {
               }`}
             >
               {type === "candidate" ? (
-                <svg className={`w-4 h-4 ${accountType === type ? "text-indigo-600 dark:text-indigo-400" : "text-gray-500 dark:text-gray-400"}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" /><circle cx="12" cy="7" r="4" />
+                <svg
+                  className={`w-4 h-4 ${accountType === type ? "text-indigo-600 dark:text-indigo-400" : "text-gray-500 dark:text-gray-400"}`}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
                 </svg>
               ) : (
-                <svg className={`w-4 h-4 ${accountType === type ? "text-indigo-600 dark:text-indigo-400" : "text-gray-500 dark:text-gray-400"}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" /><polyline points="9 22 9 12 15 12 15 22" />
+                <svg
+                  className={`w-4 h-4 ${accountType === type ? "text-indigo-600 dark:text-indigo-400" : "text-gray-500 dark:text-gray-400"}`}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
                 </svg>
               )}
             </div>
-            <p className={`text-sm font-semibold capitalize ${accountType === type ? "text-indigo-700 dark:text-indigo-300" : "text-gray-700 dark:text-gray-300"}`}>
+            <p
+              className={`text-sm font-semibold capitalize ${accountType === type ? "text-indigo-700 dark:text-indigo-300" : "text-gray-700 dark:text-gray-300"}`}
+            >
               {type}
             </p>
-            <p className={`text-xs mt-0.5 ${accountType === type ? "text-indigo-500 dark:text-indigo-400" : "text-gray-400 dark:text-gray-500"}`}>
+            <p
+              className={`text-xs mt-0.5 ${accountType === type ? "text-indigo-500 dark:text-indigo-400" : "text-gray-400 dark:text-gray-500"}`}
+            >
               {type === "candidate" ? "I am looking for opportunities" : "I am hiring talent"}
             </p>
           </button>
@@ -264,17 +296,50 @@ export function RegisterPage() {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        <Input label="Full Name" type="text" placeholder="Alex Rivera" value={form.name} onChange={(e) => set("name", e.target.value)} error={errors.name} autoComplete="name" />
-        <Input label="Email address" type="email" placeholder="you@company.com" value={form.email} onChange={(e) => set("email", e.target.value)} error={errors.email} autoComplete="email" />
-        <PasswordInput label="Password" placeholder="Min. 8 characters" value={form.password} onChange={(e) => set("password", e.target.value)} error={errors.password} autoComplete="new-password" />
-        <PasswordInput label="Confirm Password" placeholder="Repeat password" value={form.confirm} onChange={(e) => set("confirm", e.target.value)} error={errors.confirm} autoComplete="new-password" />
+        <Input
+          label="Full Name"
+          type="text"
+          placeholder="Alex Rivera"
+          value={form.name}
+          onChange={(e) => set("name", e.target.value)}
+          error={errors.name}
+          autoComplete="name"
+        />
+        <Input
+          label="Email address"
+          type="email"
+          placeholder="you@company.com"
+          value={form.email}
+          onChange={(e) => set("email", e.target.value)}
+          error={errors.email}
+          autoComplete="email"
+        />
+        <PasswordInput
+          label="Password"
+          placeholder="Min. 8 characters"
+          value={form.password}
+          onChange={(e) => set("password", e.target.value)}
+          error={errors.password}
+          autoComplete="new-password"
+        />
+        <PasswordInput
+          label="Confirm Password"
+          placeholder="Repeat password"
+          value={form.confirm}
+          onChange={(e) => set("confirm", e.target.value)}
+          error={errors.confirm}
+          autoComplete="new-password"
+        />
         <Button type="submit" fullWidth loading={loading} size="lg" className="mt-2">
           Create Account
         </Button>
       </form>
       <p className="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
         Already have an account?{" "}
-        <button onClick={() => navigate("login")} className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline">
+        <button
+          onClick={() => navigate("login")}
+          className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline"
+        >
           Sign in
         </button>
       </p>
@@ -293,8 +358,14 @@ export function ForgotPasswordPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) { setError("Email is required"); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError("Enter a valid email address"); return; }
+    if (!email) {
+      setError("Email is required");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError("Enter a valid email address");
+      return;
+    }
     setError("");
     setLoading(true);
     await new Promise((r) => setTimeout(r, 800));
@@ -307,14 +378,21 @@ export function ForgotPasswordPage() {
       {sent ? (
         <div className="text-center">
           <div className="w-16 h-16 rounded-full bg-green-50 dark:bg-green-900/40 flex items-center justify-center mx-auto mb-5">
-            <svg className="w-8 h-8 text-green-600 dark:text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              className="w-8 h-8 text-green-600 dark:text-green-400"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
               <polyline points="22 6 12 13 2 6" />
             </svg>
           </div>
           <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">Check your inbox</h2>
           <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
-            We sent a recovery link to <strong className="text-gray-700 dark:text-gray-300">{email}</strong>. It expires in 15 minutes.
+            We sent a recovery link to <strong className="text-gray-700 dark:text-gray-300">{email}</strong>. It expires
+            in 15 minutes.
           </p>
           <Button variant="outline" onClick={() => navigate("login")} fullWidth>
             Back to Sign In
@@ -324,7 +402,9 @@ export function ForgotPasswordPage() {
         <>
           <div className="mb-8">
             <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-1.5">Forgot your password?</h1>
-            <p className="text-sm text-gray-500 dark:text-gray-400">Enter your email and we will send you a link to reset it.</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              Enter your email and we will send you a link to reset it.
+            </p>
           </div>
           <form onSubmit={handleSubmit} className="space-y-4">
             <Input
@@ -332,7 +412,10 @@ export function ForgotPasswordPage() {
               type="email"
               placeholder="you@company.com"
               value={email}
-              onChange={(e) => { setEmail(e.target.value); setError(""); }}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                setError("");
+              }}
               error={error}
               autoComplete="email"
             />
@@ -342,7 +425,10 @@ export function ForgotPasswordPage() {
           </form>
           <p className="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
             Remembered it?{" "}
-            <button onClick={() => navigate("login")} className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline">
+            <button
+              onClick={() => navigate("login")}
+              className="text-indigo-600 dark:text-indigo-400 font-medium hover:underline"
+            >
               Back to Sign In
             </button>
           </p>

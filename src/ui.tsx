@@ -1,4 +1,10 @@
-import { type ReactNode, type InputHTMLAttributes, type TextareaHTMLAttributes, type SelectHTMLAttributes, useState } from "react";
+import {
+  type ReactNode,
+  type InputHTMLAttributes,
+  type TextareaHTMLAttributes,
+  type SelectHTMLAttributes,
+  useState,
+} from "react";
 import type { AppStatus, JobStatus, JobType } from "./types";
 
 // ─── Button ────────────────────────────────────────────────────────────────────
@@ -58,7 +64,13 @@ export function Button({
       {loading && (
         <svg className="animate-spin h-3.5 w-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="none">
           <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" className="opacity-25" />
-          <path d="M4 12a8 8 0 018-8" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="opacity-75" />
+          <path
+            d="M4 12a8 8 0 018-8"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeLinecap="round"
+            className="opacity-75"
+          />
         </svg>
       )}
       {children}
@@ -94,8 +106,8 @@ export function Input({
   const borderColor = error
     ? "border-red-400 focus:ring-red-500 dark:border-red-500"
     : success
-    ? "border-green-400 focus:ring-green-500 dark:border-green-500"
-    : "border-gray-300 dark:border-gray-600 focus:ring-indigo-500";
+      ? "border-green-400 focus:ring-green-500 dark:border-green-500"
+      : "border-gray-300 dark:border-gray-600 focus:ring-indigo-500";
   const sizeClass = inputSize === "sm" ? "h-8 text-sm" : "h-10 text-sm";
 
   return (
@@ -117,9 +129,7 @@ export function Input({
           className={`w-full rounded-lg border bg-white dark:bg-gray-800/60 text-gray-900 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:bg-gray-50 dark:disabled:bg-gray-900/50 disabled:text-gray-500 disabled:cursor-not-allowed ${borderColor} ${sizeClass} ${leadingIcon ? "pl-9" : "px-3"} ${trailingIcon ? "pr-9" : "pr-3"}`}
         />
         {trailingIcon && (
-          <span className="absolute right-3 text-gray-400 dark:text-gray-500 flex items-center">
-            {trailingIcon}
-          </span>
+          <span className="absolute right-3 text-gray-400 dark:text-gray-500 flex items-center">{trailingIcon}</span>
         )}
       </div>
       {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
@@ -545,36 +555,58 @@ import type { ToastMessage } from "./types";
 import { useApp } from "./context";
 
 const TOAST_STYLES: Record<string, string> = {
-  success:
-    "bg-green-50 dark:bg-green-900/50 border-green-200 dark:border-green-700 text-green-800 dark:text-green-200",
+  success: "bg-green-50 dark:bg-green-900/50 border-green-200 dark:border-green-700 text-green-800 dark:text-green-200",
   error: "bg-red-50 dark:bg-red-900/50 border-red-200 dark:border-red-700 text-red-800 dark:text-red-200",
-  warning:
-    "bg-amber-50 dark:bg-amber-900/50 border-amber-200 dark:border-amber-700 text-amber-800 dark:text-amber-200",
+  warning: "bg-amber-50 dark:bg-amber-900/50 border-amber-200 dark:border-amber-700 text-amber-800 dark:text-amber-200",
   info: "bg-blue-50 dark:bg-blue-900/50 border-blue-200 dark:border-blue-700 text-blue-800 dark:text-blue-200",
 };
 
 const TOAST_ICONS: Record<string, ReactNode> = {
   success: (
-    <svg className="w-4 h-4 text-green-600 dark:text-green-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <svg
+      className="w-4 h-4 text-green-600 dark:text-green-400 flex-shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
       <polyline points="20 6 9 17 4 12" />
     </svg>
   ),
   error: (
-    <svg className="w-4 h-4 text-red-600 dark:text-red-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <svg
+      className="w-4 h-4 text-red-600 dark:text-red-400 flex-shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
       <circle cx="12" cy="12" r="10" />
       <line x1="15" y1="9" x2="9" y2="15" />
       <line x1="9" y1="9" x2="15" y2="15" />
     </svg>
   ),
   warning: (
-    <svg className="w-4 h-4 text-amber-600 dark:text-amber-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <svg
+      className="w-4 h-4 text-amber-600 dark:text-amber-400 flex-shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
       <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
       <line x1="12" y1="9" x2="12" y2="13" />
       <line x1="12" y1="17" x2="12.01" y2="17" />
     </svg>
   ),
   info: (
-    <svg className="w-4 h-4 text-blue-600 dark:text-blue-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <svg
+      className="w-4 h-4 text-blue-600 dark:text-blue-400 flex-shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
       <circle cx="12" cy="12" r="10" />
       <line x1="12" y1="16" x2="12" y2="12" />
       <line x1="12" y1="8" x2="12.01" y2="8" />

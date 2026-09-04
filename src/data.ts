@@ -523,7 +523,8 @@ export const ATS_CANDIDATES: Candidate[] = [
     name: "Sarah Chen",
     email: "sarah.chen@gmail.com",
     avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=64&h=64&fit=crop&auto=format",
-    about: "Frontend developer with 6 years of experience building React applications at scale. Previously at Facebook and Airbnb.",
+    about:
+      "Frontend developer with 6 years of experience building React applications at scale. Previously at Facebook and Airbnb.",
     skills: ["React", "TypeScript", "GraphQL", "Next.js", "Node.js"],
     linkedinUrl: "https://linkedin.com",
     portfolioUrl: "https://sarahchen.dev",
@@ -537,7 +538,8 @@ export const ATS_CANDIDATES: Candidate[] = [
     name: "Marcus Johnson",
     email: "m.johnson@gmail.com",
     avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=64&h=64&fit=crop&auto=format",
-    about: "Senior React developer passionate about performance optimization and developer tooling. Open source contributor to several popular libraries.",
+    about:
+      "Senior React developer passionate about performance optimization and developer tooling. Open source contributor to several popular libraries.",
     skills: ["React", "TypeScript", "Webpack", "Vite", "Testing"],
     linkedinUrl: "https://linkedin.com",
     portfolioUrl: "",
@@ -551,7 +553,8 @@ export const ATS_CANDIDATES: Candidate[] = [
     name: "Priya Patel",
     email: "priya.patel@email.com",
     avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=64&h=64&fit=crop&auto=format",
-    about: "Full-stack developer with a deep love for beautiful UIs. 5 years at various Series A startups, shipping features users adore.",
+    about:
+      "Full-stack developer with a deep love for beautiful UIs. 5 years at various Series A startups, shipping features users adore.",
     skills: ["React", "TypeScript", "GraphQL", "Python", "AWS"],
     linkedinUrl: "https://linkedin.com",
     portfolioUrl: "https://priyapatel.io",
@@ -565,7 +568,8 @@ export const ATS_CANDIDATES: Candidate[] = [
     name: "Alex Kim",
     email: "alex.k@gmail.com",
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&auto=format",
-    about: "Frontend-focused engineer with a background in design. I care deeply about accessibility and have shipped accessible products used by millions.",
+    about:
+      "Frontend-focused engineer with a background in design. I care deeply about accessibility and have shipped accessible products used by millions.",
     skills: ["React", "TypeScript", "CSS", "Accessibility", "Design Systems"],
     linkedinUrl: "https://linkedin.com",
     portfolioUrl: "https://alexkim.co",
@@ -579,7 +583,8 @@ export const ATS_CANDIDATES: Candidate[] = [
     name: "Jordan Lee",
     email: "jordan.lee@dev.com",
     avatar: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=64&h=64&fit=crop&auto=format",
-    about: "4 years building React SPAs. Most recently at a healthtech startup where I led the migration from Angular to React.",
+    about:
+      "4 years building React SPAs. Most recently at a healthtech startup where I led the migration from Angular to React.",
     skills: ["React", "JavaScript", "Redux", "REST APIs"],
     linkedinUrl: "https://linkedin.com",
     portfolioUrl: "",
@@ -593,7 +598,8 @@ export const ATS_CANDIDATES: Candidate[] = [
     name: "Taylor Morgan",
     email: "taylor.m@outlook.com",
     avatar: "https://images.unsplash.com/photo-1488161628813-04466f872be2?w=64&h=64&fit=crop&auto=format",
-    about: "Transitioning from backend to full-stack. Strong Python background, been learning React seriously for the past 18 months.",
+    about:
+      "Transitioning from backend to full-stack. Strong Python background, been learning React seriously for the past 18 months.",
     skills: ["React", "Python", "Django", "PostgreSQL"],
     linkedinUrl: "https://linkedin.com",
     portfolioUrl: "",

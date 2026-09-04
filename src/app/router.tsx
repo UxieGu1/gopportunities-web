@@ -6,12 +6,7 @@ import {
   CandidateProfilePage,
   SettingsPage as CandidateSettingsPage,
 } from "@/pages/candidate";
-import {
-  CompanyDashboard,
-  JobFormPage,
-  ApplicantTrackingPage,
-  CompanyProfilePage,
-} from "@/pages/company";
+import { CompanyDashboard, JobFormPage, ApplicantTrackingPage, CompanyProfilePage } from "@/pages/company";
 
 export function AppRouter() {
   const { page } = useApp();

@@ -20,9 +20,7 @@ function readStorage(): ThemeMode {
 }
 
 function systemPrefers(): "light" | "dark" {
-  return typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+  return typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
 function resolve(mode: ThemeMode): "light" | "dark" {
@@ -45,14 +43,16 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   const setTheme = useCallback((mode: ThemeMode) => {
     setThemeState(mode);
-    try { localStorage.setItem(STORAGE_KEY, mode); } catch {}
+    try {
+      localStorage.setItem(STORAGE_KEY, mode);
+    } catch {}
     setEffectiveTheme(applyToDom(mode));
   }, []);
 
   // Apply on first mount
   useEffect(() => {
     setEffectiveTheme(applyToDom(theme));
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Track system preference when mode is "system"
@@ -64,11 +64,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     return () => mq.removeEventListener("change", handler);
   }, [theme]);
 
-  return (
-    <ThemeContext.Provider value={{ theme, setTheme, effectiveTheme }}>
-      {children}
-    </ThemeContext.Provider>
-  );
+  return <ThemeContext.Provider value={{ theme, setTheme, effectiveTheme }}>{children}</ThemeContext.Provider>;
 }
 
 const DEFAULT_THEME_CTX: ThemeContextType = {

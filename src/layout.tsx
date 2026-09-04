@@ -9,13 +9,7 @@ export { GopportunitiesLogo } from "./logo";
 // ─── Theme Toggle ──────────────────────────────────────────────────────────────
 
 const SunIcon = () => (
-  <svg
-    className="w-3.5 h-3.5"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-  >
+  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
     <circle cx="12" cy="12" r="5" />
     <line x1="12" y1="1" x2="12" y2="3" />
     <line x1="12" y1="21" x2="12" y2="23" />
@@ -29,25 +23,13 @@ const SunIcon = () => (
 );
 
 const MoonIcon = () => (
-  <svg
-    className="w-3.5 h-3.5"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-  >
+  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
     <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
   </svg>
 );
 
 const SystemIcon = () => (
-  <svg
-    className="w-3.5 h-3.5"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-  >
+  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
     <circle cx="12" cy="12" r="10" />
     <path d="M12 2a10 10 0 010 20V2z" fill="currentColor" stroke="none" />
   </svg>
@@ -247,15 +229,9 @@ function NavItem({
             : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700/60"
       }`}
     >
-      <span
-        className={`flex-shrink-0 ${active ? "text-indigo-600 dark:text-indigo-400" : ""}`}
-      >
-        {icon}
-      </span>
+      <span className={`flex-shrink-0 ${active ? "text-indigo-600 dark:text-indigo-400" : ""}`}>{icon}</span>
       <span>{label}</span>
-      {active && (
-        <span className="ml-auto w-1.5 h-1.5 rounded-full bg-indigo-600 dark:bg-indigo-400" />
-      )}
+      {active && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-indigo-600 dark:bg-indigo-400" />}
     </button>
   );
 }
@@ -343,21 +319,12 @@ export function Sidebar({ onMobileClose }: { onMobileClose?: () => void }) {
       </nav>
 
       <div className="px-3 py-4 border-t border-gray-100 dark:border-gray-800 space-y-1">
-        <NavItem
-          icon={icons.logout}
-          label="Logout"
-          onClick={handleLogout}
-          danger
-        />
+        <NavItem icon={icons.logout} label="Logout" onClick={handleLogout} danger />
         <div className="flex items-center gap-3 px-3 py-2 mt-1">
           <Avatar src={user?.avatar} name={user?.name ?? "User"} size="sm" />
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">
-              {user?.name}
-            </p>
-            <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
-              {user?.email}
-            </p>
+            <p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">{user?.name}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{user?.email}</p>
           </div>
         </div>
       </div>
@@ -385,11 +352,7 @@ export function TopBar({
       >
         {icons.menu}
       </button>
-      {title && (
-        <h1 className="text-base font-semibold text-gray-900 dark:text-gray-100 hidden sm:block">
-          {title}
-        </h1>
-      )}
+      {title && <h1 className="text-base font-semibold text-gray-900 dark:text-gray-100 hidden sm:block">{title}</h1>}
       <div className="flex-1" />
       <div className="flex items-center gap-2">
         {actions}
@@ -411,15 +374,7 @@ export function TopBar({
 
 // ─── AppShell ──────────────────────────────────────────────────────────────────
 
-export function AppShell({
-  children,
-  title,
-  actions,
-}: {
-  children: ReactNode;
-  title?: string;
-  actions?: ReactNode;
-}) {
+export function AppShell({ children, title, actions }: { children: ReactNode; title?: string; actions?: ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -432,10 +387,7 @@ export function AppShell({
       {/* Mobile sidebar drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div
-            className="absolute inset-0 bg-black/40 dark:bg-black/60"
-            onClick={() => setMobileOpen(false)}
-          />
+          <div className="absolute inset-0 bg-black/40 dark:bg-black/60" onClick={() => setMobileOpen(false)} />
           <div className="relative w-72 flex flex-col bg-white dark:bg-gray-900">
             <div className="flex items-center justify-between px-4 py-5 border-b border-gray-100 dark:border-gray-800">
               <GopportunitiesLogo />
@@ -455,11 +407,7 @@ export function AppShell({
 
       {/* Main content */}
       <div className="flex-1 flex flex-col min-w-0 min-h-0">
-        <TopBar
-          title={title}
-          onMenuClick={() => setMobileOpen(true)}
-          actions={actions}
-        />
+        <TopBar title={title} onMenuClick={() => setMobileOpen(true)} actions={actions} />
         <main className="flex-1 overflow-y-auto">{children}</main>
       </div>
     </div>
