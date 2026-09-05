@@ -21,67 +21,18 @@ import {
   Modal,
 } from "../ui";
 import { AppShell } from "../layout";
-
-// ─── Icons ─────────────────────────────────────────────────────────────────────
-
-const EllipsisH = () => (
-  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <circle cx="12" cy="12" r="1" />
-    <circle cx="19" cy="12" r="1" />
-    <circle cx="5" cy="12" r="1" />
-  </svg>
-);
-const PlusIcon = () => (
-  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <line x1="12" y1="5" x2="12" y2="19" />
-    <line x1="5" y1="12" x2="19" y2="12" />
-  </svg>
-);
-const EditIcon = () => (
-  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
-    <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
-  </svg>
-);
-const EyeIcon = () => (
-  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-    <circle cx="12" cy="12" r="3" />
-  </svg>
-);
-const UsersIcon = () => (
-  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
-    <circle cx="9" cy="7" r="4" />
-    <path d="M23 21v-2a4 4 0 00-3-3.87" />
-    <path d="M16 3.13a4 4 0 010 7.75" />
-  </svg>
-);
-const PauseIcon = () => (
-  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <rect x="6" y="4" width="4" height="16" />
-    <rect x="14" y="4" width="4" height="16" />
-  </svg>
-);
-const CloseCircleIcon = () => (
-  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <circle cx="12" cy="12" r="10" />
-    <line x1="15" y1="9" x2="9" y2="15" />
-    <line x1="9" y1="9" x2="15" y2="15" />
-  </svg>
-);
-const LinkedInIcon = () => (
-  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" />
-    <circle cx="4" cy="4" r="2" />
-  </svg>
-);
-const FileIcon = () => (
-  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-    <polyline points="14 2 14 8 20 8" />
-  </svg>
-);
+import {
+  CloseCircleIcon,
+  EditIcon,
+  EllipsisH,
+  EyeIcon,
+  FileIcon,
+  LinkedInIcon,
+  PauseIcon,
+  PlusIcon,
+  UsersIcon,
+} from "../components/icons";
+import { CandidateRow as ApplicantRow } from "./company/candidate-components";
 
 // ─── CompanyDashboard ──────────────────────────────────────────────────────────
 
@@ -655,78 +606,7 @@ export function ApplicantTrackingPage() {
   );
 }
 
-function CandidateRow({
-  candidate,
-  onView,
-  onStatusChange,
-}: {
-  candidate: Candidate;
-  onView: () => void;
-  onStatusChange: (s: AppStatus) => void;
-}) {
-  const nextSteps = useMemo(() => {
-    switch (candidate.applicationStatus) {
-      case "applied":
-        return [{ label: "Move to Reviewing", status: "reviewing" as AppStatus }];
-      case "reviewing":
-        return [{ label: "Invite to Interview", status: "interview" as AppStatus }];
-      case "interview":
-        return [
-          { label: "Hire", status: "hired" as AppStatus },
-          { label: "Reject", status: "rejected" as AppStatus, danger: true },
-        ];
-      default:
-        return [];
-    }
-  }, [candidate.applicationStatus]);
-
-  return (
-    <tr className="hover:bg-gray-50 dark:hover:bg-gray-700/40 transition-colors cursor-pointer" onClick={onView}>
-      <td className="px-5 py-3.5">
-        <div className="flex items-center gap-3">
-          <Avatar src={candidate.avatar} name={candidate.name} size="sm" />
-          <div>
-            <p className="font-medium text-gray-900 dark:text-gray-100">{candidate.name}</p>
-            <p className="text-xs text-gray-400 dark:text-gray-500">{candidate.email}</p>
-          </div>
-        </div>
-      </td>
-      <td className="px-5 py-3.5 hidden md:table-cell">
-        <div className="flex flex-wrap gap-1">
-          {candidate.skills.slice(0, 3).map((s) => (
-            <Badge key={s} variant="indigo" className="text-[10px]">
-              {s}
-            </Badge>
-          ))}
-          {candidate.skills.length > 3 && (
-            <span className="text-xs text-gray-400 dark:text-gray-500">+{candidate.skills.length - 3}</span>
-          )}
-        </div>
-      </td>
-      <td className="px-5 py-3.5 text-gray-500 dark:text-gray-400 hidden sm:table-cell text-xs">
-        {candidate.appliedAt}
-      </td>
-      <td className="px-5 py-3.5">
-        <ApplicationStatusBadge status={candidate.applicationStatus ?? "applied"} />
-      </td>
-      <td className="px-5 py-3.5" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center gap-1.5">
-          {nextSteps.map(({ label, status, danger }) => (
-            <Button
-              key={status}
-              variant={danger ? "destructive" : "outline"}
-              size="sm"
-              onClick={() => onStatusChange(status)}
-              className="whitespace-nowrap text-xs"
-            >
-              {label}
-            </Button>
-          ))}
-        </div>
-      </td>
-    </tr>
-  );
-}
+const CandidateRow = ApplicantRow;
 
 function CandidateDetailPanel({
   candidate,

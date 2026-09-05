@@ -34,7 +34,10 @@ pnpm format:check # verifica a formatacao sem alterar arquivos
 ## Estrutura
 
 - `src/app`: composição dos providers e roteamento da aplicação.
+- `src/components`: componentes compartilhados entre domínios, como ícones.
 - `src/pages`: telas agrupadas por domínio (`auth`, `candidate` e `company`).
+- `src/pages/candidate`: componentes específicos do fluxo de oportunidades do candidato.
+- `src/pages/company`: componentes específicos do fluxo de recrutamento da empresa.
 - `src/ui.tsx`: componentes de interface reutilizáveis.
 - `src/layout.tsx`: estrutura compartilhada das páginas autenticadas.
 - `src/context.tsx`: estado global da sessão, navegação e notificações.
