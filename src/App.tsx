@@ -1,12 +1,10 @@
-import { AppRouter } from "@/app/router";
-import { AppProviders } from "@/app/providers";
+import "./index.css";
 
-export default function App() {
+function App() {
   return (
-    <AppProviders>
-      <div className="h-full">
-        <AppRouter />
-      </div>
-    </AppProviders>
+    <>
+    </>
   );
 }
+
+export default App;

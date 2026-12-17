@@ -1,7 +1,8 @@
-dist
 node_modules
-coverage
-package-lock.json
+dist
+.output
+.vinxi
 pnpm-lock.yaml
-
-*.min.*
+package-lock.json
+bun.lock
+routeTree.gen.ts
